@@ -1,36 +1,54 @@
 #!/bin/bash
+# Source .env if it exists
+[ -f ~/.config/eww/.env ] && source ~/.config/eww/.env
+
 # Get your own API key from https://openweathermap.org/api
 API_KEY="${OPENWEATHER_API_KEY:-YOUR_API_KEY_HERE}"
 LAT="${WEATHER_LAT:-48.9333}"
 LON="${WEATHER_LON:-2.4167}"
 
-WEATHER_DATA=$(curl -s "https://api.openweathermap.org/data/2.5/weather?lat=${LAT}&lon=${LON}&appid=${API_KEY}&units=metric")
+# Get forecast for next 24 hours
+FORECAST=$(curl -s "https://api.openweathermap.org/data/2.5/forecast?lat=${LAT}&lon=${LON}&appid=${API_KEY}&units=metric&cnt=8")
 
 case $1 in
     temp)
-        echo $WEATHER_DATA | jq -r '.main.temp | floor'
+        # Get min and max temp from next 24h (8 x 3-hour forecasts)
+        MIN=$(echo $FORECAST | jq '[.list[].main.temp] | min | floor')
+        MAX=$(echo $FORECAST | jq '[.list[].main.temp] | max | floor')
+        echo "${MIN} to ${MAX}"
         ;;
     feels)
-        echo $WEATHER_DATA | jq -r '.main.feels_like | floor'
+        # Get min and max feels_like from next 24h
+        MIN=$(echo $FORECAST | jq '[.list[].main.feels_like] | min | floor')
+        MAX=$(echo $FORECAST | jq '[.list[].main.feels_like] | max | floor')
+        echo "${MIN} to ${MAX}"
         ;;
     warnings)
-        RAIN=$(echo $WEATHER_DATA | jq -r '.rain."1h" // 0')
-        WIND=$(echo $WEATHER_DATA | jq -r '.wind.speed')
-        
+        # Check if umbrella needed (rain > 2.5mm/h in any period)
+        MAX_RAIN=$(echo $FORECAST | jq '[.list[].rain."3h" // 0] | max')
+        UMBRELLA=false
+        if (( $(echo "$MAX_RAIN > 7.5" | bc -l) )); then  # 2.5mm/h * 3h
+            UMBRELLA=true
+        fi
+
+        # Check if wind layer needed (> 4.5 m/s in any period)
+        MAX_WIND=$(echo $FORECAST | jq '[.list[].wind.speed] | max')
+        WINDY=false
+        if (( $(echo "$MAX_WIND > 4.5" | bc -l) )); then
+            WINDY=true
+        fi
+
         WARNINGS=""
-        
-        # Rain > 2.5mm/h is more than light drizzle
-        if (( $(echo "$RAIN > 2.5" | bc -l) )); then
-            WARNINGS="⚠️ Rain expected"
+        if [ "$UMBRELLA" = true ]; then
+            WARNINGS="☂️ Umbrella needed"
         fi
-        
-        # Wind > 5.5 m/s is stronger than light breeze
-        if (( $(echo "$WIND > 5.5" | bc -l) )); then
+
+        if [ "$WINDY" = true ]; then
             [ -n "$WARNINGS" ] && WARNINGS="$WARNINGS | "
-            WARNINGS="${WARNINGS}💨 Windy"
+            WARNINGS="${WARNINGS}🧥 Wind layer"
         fi
-        
-        [ -z "$WARNINGS" ] && WARNINGS="All good"
+
+        [ -z "$WARNINGS" ] && WARNINGS="All good ✨"
         echo $WARNINGS
         ;;
 esac

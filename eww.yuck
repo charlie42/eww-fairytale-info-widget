@@ -19,7 +19,7 @@
     (box :class "weather-section"
          :orientation "v"
          :spacing 10
-      (label :class "temp" :text "${temp}°C (feels like ${feels_like}°C)")
+      (label :class "temp" :text "${temp}°C (feels ${feels_like}°C)")
       (label :class "weather-alert" :text "${weather_warnings}"))))
 
 (defpoll time :interval "60s"
