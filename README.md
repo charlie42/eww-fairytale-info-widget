@@ -1,15 +1,16 @@
 # EWW Info Widget
 
-A minimal info widget for eww that displays time, battery, keyboard layout, and weather.
+A whimsical fairytale-style info widget for eww that displays time, battery, keyboard layout, and weather.
 
 ## Features
 
-- Large clock display in Comic Sans
+- Large clock display with playful typography
 - Color-coded battery indicator (green/yellow/red)
-- Current keyboard layout
+- Current keyboard layout display
 - Weather information with feels-like temperature
+- Weather warnings for wind and rain conditions
 - Auto-fades out after showing briefly
-- Cute fairytale-style separators
+- Cute decorative separators (─── ❦ ───)
 
 ## Setup
 
