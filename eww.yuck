@@ -1,0 +1,44 @@
+(defwindow info
+  :monitor 0
+  :geometry (geometry :x "0%"
+                      :y "0%"
+                      :width "350px"
+                      :height "400px"
+                      :anchor "center")
+  :stacking "overlay"
+  :windowtype "normal"
+  (box :class "info-box"
+       :orientation "v"
+       :space-evenly false
+    (label :class "time" :text "${time}")
+    (label :class "separator" :text "─── ❦ ───")
+    (label :class "battery ${battery_class}" :text "🔋 ${battery}%")
+    (label :class "separator" :text "─── ❦ ───")
+    (label :class "keyboard" :text "${keyboard}")
+    (label :class "separator" :text "─── ❦ ───")
+    (box :class "weather-section"
+         :orientation "v"
+         :spacing 10
+      (label :class "temp" :text "${temp}°C (feels like ${feels_like}°C)")
+      (label :class "weather-alert" :text "${weather_warnings}"))))
+
+(defpoll time :interval "60s"
+  "date '+%H:%M'")
+
+(defpoll battery :interval "30s"
+  `scripts/battery.sh number`)
+
+(defpoll battery_class :interval "30s"
+  `scripts/battery.sh class`)
+
+(defpoll keyboard :interval "5s"
+  `scripts/keyboard.sh`)
+
+(defpoll temp :interval "600s"
+  `scripts/weather.sh temp`)
+
+(defpoll feels_like :interval "600s"
+  `scripts/weather.sh feels`)
+
+(defpoll weather_warnings :interval "600s"
+  `scripts/weather.sh warnings`)

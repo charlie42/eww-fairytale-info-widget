@@ -1,0 +1,45 @@
+.info-box {
+  background-color: rgba(58, 57, 53, 0.95);
+  color: #e6e6e6;
+  padding: 50px 30px;
+  border-radius: 15px;
+}
+
+.time {
+  font-size: 64px;
+  font-family: "Comic Sans MS", cursive;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.battery {
+  font-size: 28px;
+  font-family: "Comic Sans MS", cursive;
+  margin-top: 10px;
+}
+
+.keyboard {
+  font-size: 22px;
+  font-family: "Comic Sans MS", cursive;
+  margin-top: 10px;
+}
+
+.battery.good { color: #90EE90; }
+.battery.medium { color: #FFD700; }
+.battery.low { color: #FF6B6B; }
+
+.separator {
+  font-size: 20px;
+  margin: 15px 0;
+  color: #e6e6e6;
+}
+
+.weather-section {
+  margin-top: 20px;
+}
+
+.temp, .weather-alert {
+  font-size: 24px;
+  font-family: "Comic Sans MS", cursive;
+  margin-top: 8px;
+}
