@@ -11,6 +11,7 @@
        :orientation "v"
        :space-evenly false
     (label :class "time" :text "${time}")
+    (label :class "date" :text "${date}")
     (label :class "separator" :text "─── ❦ ───")
     (label :class "battery ${battery_class}" :text "🔋 ${battery}%")
     (label :class "separator" :text "─── ❦ ───")
@@ -24,6 +25,9 @@
 
 (defpoll time :interval "60s"
   "date '+%H:%M'")
+
+(defpoll date :interval "3600s"
+  "date '+%A, %B %d'")
 
 (defpoll battery :interval "30s"
   `scripts/battery.sh number`)
